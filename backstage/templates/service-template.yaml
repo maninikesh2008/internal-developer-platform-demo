@@ -1,0 +1,19 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: service-template
+  title: Service Golden Path
+spec:
+  owner: platform-team
+  type: service
+  parameters:
+    - title: Service Info
+      required: [name]
+      properties:
+        name:
+          type: string
+  steps:
+    - id: fetch-base
+      action: fetch:template
+      input:
+        url: ./skeleton

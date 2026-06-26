@@ -1,0 +1,48 @@
+# internal-developer-platform-demo
+
+![CI](https://img.shields.io/badge/CI-GitHub%20Actions-success)
+![Backstage](https://img.shields.io/badge/IDP-Backstage-blue)
+
+Backstage based internal developer platform demo with service catalog, golden paths, Kubernetes plugin, and GitHub integration.
+
+## Architecture
+
+`mermaid
+flowchart LR
+  Dev[Developer] --> BS[Backstage]
+  BS --> Cat[Service Catalog]
+  BS --> Tpl[Software Templates]
+  BS --> K8s[Kubernetes Plugin]
+  BS --> GH[GitHub Integration]
+`
+"@ | Set-Content "internal-developer-platform-demo/README.md"
+"MIT License
+
+Copyright (c) 2026" | Set-Content "internal-developer-platform-demo/LICENSE"
+"# Contributing
+
+- Branch from main
+- Validate config
+- Open PR" | Set-Content "internal-developer-platform-demo/CONTRIBUTING.md"
+"* @platform-team" | Set-Content "internal-developer-platform-demo/CODEOWNERS"
+".vscode/
+.idea/
+node_modules/
+*.log" | Set-Content "internal-developer-platform-demo/.gitignore"
+"name: Bug Report
+description: Report a defect
+labels: [bug]" | Set-Content "internal-developer-platform-demo/.github/ISSUE_TEMPLATE/bug_report.yml"
+"## Summary
+- Describe change and impact" | Set-Content "internal-developer-platform-demo/.github/pull_request_template.md"
+@"
+name: backstage-validate
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate catalog yaml
+        run: python -c "import yaml; yaml.safe_load(open('backstage/catalog/components.yaml')); print('ok')"

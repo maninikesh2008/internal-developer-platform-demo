@@ -1,0 +1,5 @@
+services:
+  backstage:
+    image: ghcr.io/backstage/backstage:latest
+    ports:
+      - 7007:7007

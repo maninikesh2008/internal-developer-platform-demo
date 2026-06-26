@@ -1,0 +1,11 @@
+app:
+  title: Internal Developer Platform
+backend:
+  baseUrl: http://localhost:7007
+integrations:
+  github:
+    - host: github.com
+catalog:
+  locations:
+    - type: file
+      target: ../../backstage/catalog/components.yaml
